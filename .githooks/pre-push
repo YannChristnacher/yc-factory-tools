@@ -1,0 +1,19 @@
+#!/bin/sh
+# Refuses a push when a check fails. Skip it with: git push --no-verify
+
+# Git gives one line per pushed branch. An id made of zeros is a deletion: nothing to check.
+needs_check=
+while read -r _ local_id _; do
+    case $local_id in
+        *[!0]*) needs_check=1 ;;
+    esac
+done
+[ -n "$needs_check" ] || exit 0
+
+# T=-T: a hook has no interactive input, which Docker would refuse.
+# -j2: the back and the front are checked at the same time.
+make -s require-up || exit 1
+make -s -j2 check T=-T </dev/null || {
+    echo 'Push refusé : une vérification a échoué (voir plus haut).' >&2
+    exit 1
+}

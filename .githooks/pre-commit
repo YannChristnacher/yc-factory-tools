@@ -1,0 +1,8 @@
+#!/bin/sh
+# Refuses a commit with a wrong format. Skip it with: git commit --no-verify
+# T=-T: a hook has no interactive input, which Docker would refuse.
+make -s require-up || exit 1
+make -s check-format T=-T </dev/null || {
+    echo 'Commit refusé. Pour corriger le format : make fix, puis git add.' >&2
+    exit 1
+}

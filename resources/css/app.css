@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme inline {
+    --font-sans:
+        Instrument Sans, ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+}
+
+/* Built around the two colors of the logo: 200 (pale blue) and 700 (slate blue). */
+@theme static {
+    --color-brand-50: #f3f8fb;
+    --color-brand-100: #e4eff6;
+    --color-brand-200: #bfd7ea;
+    --color-brand-300: #a3bdd4;
+    --color-brand-400: #8299b3;
+    --color-brand-500: #677b96;
+    --color-brand-600: #4f5d77;
+    --color-brand-700: #394053;
+    --color-brand-800: #2d3343;
+    --color-brand-900: #232834;
+    --color-brand-950: #161922;
+}
+
+:root {
+    /* Nuxt UI uses the shade 500 by default, which is not a color of the logo. */
+    --ui-primary: var(--color-brand-700);
+    /* The default shades are hard to read on a light background. */
+    --ui-success: var(--ui-color-success-800);
+    --ui-info: var(--ui-color-info-800);
+    --ui-warning: var(--ui-color-warning-800);
+    --ui-error: var(--ui-color-error-700);
+    --ui-text-highlighted: var(--color-brand-700);
+    /* The default shade is too light on the tinted backgrounds. */
+    --ui-text-muted: var(--color-brand-600);
+    --ui-bg-muted: var(--color-brand-50);
+    --ui-bg-elevated: var(--color-brand-100);
+    --ui-bg-accented: var(--color-brand-200);
+    --ui-border: var(--color-brand-100);
+    --ui-border-muted: var(--color-brand-100);
+}
